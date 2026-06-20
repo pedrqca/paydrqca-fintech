@@ -1,0 +1,39 @@
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #0B0F19; 
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #242C3D; 
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #8B5CF6; 
+}
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #0B0F19;
+}
+
+select option {
+    background-color: #161B26;
+    color: #D1D5DB; 
+}

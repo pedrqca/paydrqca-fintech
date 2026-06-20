@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="./assets/icons/paydrqca.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayDrqca - Dashboard</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de Tema Vercel/Linear Dark -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: {
+                            bg: '#0B0F19',      /* Fundo principal */
+                            card: '#161B26',    /* Cards e painéis */
+                            border: '#242C3D'   /* Bordas sutis */
+                        },
+                        brand: {
+                            DEFAULT: '#8B5CF6', /* Roxo principal */
+                            hover: '#7C3AED',   /* Roxo hover */
+                            light: '#DDD6FE'    /* Roxo destaque/claro */
+                        },
+                        status: {
+                            green: '#22C55E',   /* Receitas */
+                            red: '#EF4444'      /* Despesas */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-base-bg text-gray-300 antialiased h-screen flex overflow-hidden selection:bg-brand selection:text-white">
+
+    <!-- MENU LATERAL (DESKTOP) -->
+    <aside class="w-64 bg-base-card border-r border-base-border hidden md:flex flex-col justify-between z-10">
+        <div>
+            <!-- Logo e Slogan -->
+            <div class="p-8">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 rounded border border-base-border bg-base-bg flex items-center justify-center text-brand">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-white tracking-tight">Pay<span class="text-brand">Drqca</span></h1>
+                </div>
+                <p class="text-xs text-gray-500 font-medium tracking-wide mt-3">Paying with Tech and Security</p>
+            </div>
+
+            <!-- Links de Navegação -->
+            <nav class="px-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 bg-brand/10 text-brand-light font-medium rounded-lg border border-brand/20 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    Transações
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    Cartões
+                </a>
+            </nav>
+        </div>
+
+        <!-- Perfil do Usuário -->
+        <div class="p-4 border-t border-base-border">
+            <div class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-base-border">
+                <div class="w-8 h-8 rounded-full bg-brand/20 border border-brand/30 flex items-center justify-center text-brand-light font-bold text-sm">
+                    P
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-200">Pedro</p>
+                    <p class="text-xs text-gray-500">Ver perfil</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        
+        <!-- HEADER MOBILE (Apenas Mobile) -->
+        <header class="md:hidden bg-base-card border-b border-base-border p-4 flex justify-between items-center z-10">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded bg-brand flex items-center justify-center text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h1 class="text-lg font-bold text-white tracking-tight">Pay<span class="text-brand">Drqca</span></h1>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-brand/20 border border-brand/30 flex items-center justify-center text-brand-light font-bold text-sm">P</div>
+        </header>
+
+        <!-- CONTEÚDO DA DASHBOARD -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-12 pb-24 md:pb-12">
+            <div class="max-w-5xl mx-auto space-y-10">
+                
+                <!-- Boas-vindas & Ação Principal -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-white tracking-tight">Olá, Pedro 👋</h2>
+                        <p class="text-gray-400 mt-2 text-sm md:text-base">Bem-vindo à PayDrqca</p>
+                    </div>
+                    <button class="bg-brand hover:bg-brand-hover text-white font-medium py-2.5 px-5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm border border-brand">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Nova Transação
+                    </button>
+                </div>
+
+                <!-- CARDS DE RESUMO (Estilo Linear/GitHub) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Card: Saldo Atual -->
+                    <div class="bg-base-card rounded-xl p-6 border border-base-border flex flex-col justify-between relative overflow-hidden group">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-gray-400 font-medium text-sm">Saldo Atual</span>
+                            <button class="text-gray-500 hover:text-white transition-colors" title="Ocultar saldo">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white tracking-tight">R$ 82.930,43</h3>
+                    </div>
+
+                    <!-- Card: Receitas -->
+                    <div class="bg-base-card rounded-xl p-6 border border-base-border flex flex-col justify-between">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-gray-400 font-medium text-sm">Receitas do mês</span>
+                            <div class="bg-status-green/10 p-1.5 rounded text-status-green border border-status-green/20">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-status-green tracking-tight">+ R$ 12.350,00</h3>
+                    </div>
+
+                    <!-- Card: Despesas -->
+                    <div class="bg-base-card rounded-xl p-6 border border-base-border flex flex-col justify-between">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-gray-400 font-medium text-sm">Despesas do mês</span>
+                            <div class="bg-status-red/10 p-1.5 rounded text-status-red border border-status-red/20">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-status-red tracking-tight">- R$ 4.120,50</h3>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO DE HISTÓRICO -->
+                <div class="bg-base-card rounded-xl border border-base-border overflow-hidden">
+                    
+                    <!-- Cabeçalho e Filtros -->
+                    <div class="p-5 border-b border-base-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-base-card/50">
+                        <h3 class="text-base font-semibold text-white">Histórico de Transações</h3>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative">
+                                <select class="appearance-none bg-base-bg border border-base-border text-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-sm w-full transition-colors cursor-pointer">
+                                    <option value="" disabled>Mês</option>
+                                    <option value="9">Setembro</option>
+                                    <option value="10" selected>Outubro</option>
+                                    <option value="11">Novembro</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <select class="appearance-none bg-base-bg border border-base-border text-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-sm w-full transition-colors cursor-pointer">
+                                    <option value="2023">2023</option>
+                                    <option value="2024" selected>2024</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabela Minimalista Vercel-like -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-xs text-gray-400 bg-base-bg border-b border-base-border">
+                                    <th class="px-6 py-3 font-medium">Descrição</th>
+                                    <th class="px-6 py-3 font-medium">Categoria</th>
+                                    <th class="px-6 py-3 font-medium">Data</th>
+                                    <th class="px-6 py-3 font-medium text-right">Valor</th>
+                                    <th class="px-6 py-3 font-medium text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <!-- Linha 1 -->
+                                <tr class="border-b border-base-border hover:bg-white/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="font-medium text-gray-200">Salário PayDrqca</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-base-bg border border-base-border text-gray-300">Rendimento</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500">05 Out, 2024</td>
+                                    <td class="px-6 py-4 text-right font-medium text-status-green">+ R$ 12.350,00</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-status-red transition-colors opacity-0 group-hover:opacity-100" title="Excluir">
+                                            <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Linha 2 -->
+                                <tr class="border-b border-base-border hover:bg-white/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="font-medium text-gray-200">Serviços AWS</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-base-bg border border-base-border text-gray-300">Infraestrutura</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500">12 Out, 2024</td>
+                                    <td class="px-6 py-4 text-right font-medium text-gray-300">- R$ 1.250,00</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-status-red transition-colors opacity-0 group-hover:opacity-100">
+                                            <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Linha 3 -->
+                                <tr class="border-b border-base-border hover:bg-white/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="font-medium text-gray-200">GitHub Copilot</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-base-bg border border-base-border text-gray-300">Software</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500">14 Out, 2024</td>
+                                    <td class="px-6 py-4 text-right font-medium text-gray-300">- R$ 45,50</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-status-red transition-colors opacity-0 group-hover:opacity-100">
+                                            <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Linha 4 -->
+                                <tr class="hover:bg-white/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="font-medium text-gray-200">Teclado Magnetico AulaWin</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-base-bg border border-base-border text-gray-300">Equipamento</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500">18 Out, 2024</td>
+                                    <td class="px-6 py-4 text-right font-medium text-gray-300">- R$ 3.340,00</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-status-red transition-colors opacity-0 group-hover:opacity-100">
+                                            <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO BOTTOM (Apenas Mobile) -->
+        <nav class="md:hidden fixed bottom-0 left-0 w-full bg-base-card border-t border-base-border flex justify-around p-3 pb-safe z-20">
+            <a href="#" class="flex flex-col items-center text-brand-light">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <span class="text-[10px] font-medium mt-1">Início</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-500 hover:text-gray-300 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                <span class="text-[10px] font-medium mt-1">Extrato</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-500 hover:text-gray-300 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                <span class="text-[10px] font-medium mt-1">Cartões</span>
+            </a>
+        </nav>
+    </main>
+
+</body>
+</html>
